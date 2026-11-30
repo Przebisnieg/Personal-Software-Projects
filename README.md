@@ -84,3 +84,27 @@ The application combines a real-time timer, customizable working intervals, inde
 **Technologies:** HTML5, CSS3, JavaScript, localStorage
 
 **[Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html)** | **[Source Code](workday-time-tracker/)**
+
+
+### 4. Python Projects
+
+A collection of smaller Python programming projects and exercises.
+
+The collection currently includes:
+
+1) Caesar cipher implementation supporting Polish characters, configurable character shifts, and file-based encryption.
+
+**Key features:**
+- Basic encryption algorithms
+- Polish alphabet support
+- String manipulation
+- Reading and writing text files
+- Configurable program parameters
+
+2)
+
+
+**Technologies:** Python
+
+**[Source Code](python-mini-projects/)**
+
