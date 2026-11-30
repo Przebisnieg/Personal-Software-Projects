@@ -14,7 +14,9 @@ Most applications were originally developed for personal use or specific practic
 | Project | Description | Technologies | Demo |
 |---|---|---|---|
 | [Ticket Price Calculator](ticket-price-calculator/) | Calculates individual railway ticket prices from a combined transaction amount and different discounts. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/ticket-price-calculator/index.html) | 
-| [QR Code Detector](qr-code-detector/) | Experimental QR code detector developed in 2026 for Polish railway signage, using a custom-trained YOLO11 model and browser-based inference. | Python, YOLO11, ONNX, JavaScript | [Live Demo](https://qr-detection-web-app.netlify.app/) |
+| [QR Code Detector](qr-code-detector/) | Experimental QR code detector developed in 2026 for Polish railway signage, using a custom-trained YOLO11 model and browser-based inference. | Python, YOLO11, ONNX, JavaScript | [Live Demo](https://qr-detection-web-app.netlify.app/) | 
+| [Workday Time Tracker](workday-time-tracker/) | Personal workday timer with progress tracking, meeting management, work history, and customizable themes. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html) |
+
 
 
 
@@ -62,3 +64,23 @@ The model was trained on a relatively small dataset specifically focused on rail
 
 **[Live Demo](https://qr-detection-web-app.netlify.app/)** | **[Source Code](qr-code-detector/)**
 
+
+### 3. Workday Time Tracker (2026)
+
+A personal web application designed to track working hours, monitor daily progress, and organize work-related activities.
+
+The application combines a real-time timer, customizable working intervals, independent meeting tracking, and weekly or monthly work summaries.
+
+**Key features:**
+- Real-time elapsed and remaining work time calculations
+- Visual daily progress tracking
+- Interactive 30-minute and 60-minute work intervals
+- Independent meeting tracking
+- Weekly and monthly work history
+- Local data persistence using browser storage
+- Five customizable visual themes
+- Responsive interface
+
+**Technologies:** HTML5, CSS3, JavaScript, localStorage
+
+**[Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html)** | **[Source Code](workday-time-tracker/)**
