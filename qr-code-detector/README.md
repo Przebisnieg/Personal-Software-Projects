@@ -65,13 +65,22 @@ The application is intended as an experimental demonstration of a specialized ob
 
 It detects the **location of QR codes**, but does not decode their contents.
 
+
 ## Example Images
 
-The `examples/` directory contains sample railway photographs illustrating the intended use case.
+The `pictures/` directory contains sample photographs used to demonstrate the intended use case of the QR code detection model.
 
-These images can be downloaded and uploaded to the live application to test the model's detection capabilities.
+The images are divided into two categories:
 
-Detection results may vary depending on the selected confidence threshold.
+- **`pictures/code/`** — railway photographs containing QR codes.
+- **`pictures/no-code/`** — photographs without the target QR codes.
+
+These images can be downloaded and uploaded to the [Live Demo](https://qr-detection-web-app.netlify.app/) to test the application's detection capabilities.
+
+The model was trained on a small dataset focused on specific QR code signage found at Polish railway stations. Its performance is limited outside this environment, and some codes may remain undetected.
+
+Detection results may vary depending on image quality and the selected confidence threshold.
+
 
 ## Language
 
