@@ -15,7 +15,9 @@ Most applications were originally developed for personal use or specific practic
 |---|---|---|---|
 | [Ticket Price Calculator](ticket-price-calculator/) | Calculates individual railway ticket prices from a combined transaction amount and different discounts. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/ticket-price-calculator/index.html) | 
 | [QR Code Detector](qr-code-detector/) | Experimental QR code detector developed in 2026 for Polish railway signage, using a custom-trained YOLO11 model and browser-based inference. | Python, YOLO11, ONNX, JavaScript | [Live Demo](https://qr-detection-web-app.netlify.app/) | 
-| [Workday Time Tracker](workday-time-tracker/) | Personal workday timer with progress tracking, meeting management, work history, and customizable themes. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html) |
+| [Workday Time Tracker](workday-time-tracker/) | Personal workday timer with progress tracking, meeting management, work history, and customizable themes. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html) | 
+| [Python Projects](python-mini-projects/) | Collection of small Python programs exploring algorithms, text processing, and file handling. | Python | [Source Code](python-projects/) |
+
 
 
 
