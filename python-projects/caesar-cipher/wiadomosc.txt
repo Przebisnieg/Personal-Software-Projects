@@ -1,0 +1,4 @@
+zima
+wiosna
+lato
+jesień
