@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workday — timer pracy</title>
+
+<style>
+:root{
+  --bg:#f3f4f1;
+  --surface:#fff;
+  --surface2:#f7f8f5;
+  --text:#172019;
+  --muted:#6e776f;
+  --accent:#275c46;
+  --accent2:#6e927d;
+  --line:#dfe5df;
+  --shadow:0 18px 50px rgba(25,45,34,.10);
+  --radius:22px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .3s ease,color .3s ease;
+}
+
+body::before{
+  z-index:0;
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  max-width:1180px;
+  margin:auto;
+  padding:22px;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  background:var(--accent);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+}
+
+h1{
+  font-size:24px;
+  margin:0;
+}
+
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:2px;
+}
+
+.themebar{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.themebar button{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  padding:8px 11px;
+  border-radius:12px;
+}
+
+.themebar button.active{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:18px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+.hero{
+  min-height:100%;
+}
+
+.eyebrow{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+}
+
+.timer{
+  font-size:clamp(50px,8vw,92px);
+  font-weight:700;
+  letter-spacing:-.05em;
+  margin:8px 0 0;
+}
+
+.remaining{
+  font-size:16px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.progress{
+  height:11px;
+  background:var(--surface2);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .4s;
+}
+
+.formgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:22px;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+input,select{
+  width:100%;
+  padding:12px 13px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--text);
+  outline:none;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.btn{
+  border:0;
+  border-radius:13px;
+  padding:11px 15px;
+  background:var(--accent);
+  color:white;
+}
+
+.btn.secondary{
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.segment{
+  display:flex;
+  gap:7px;
+  margin:16px 0;
+}
+
+.segment button{
+  flex:1;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.segment button.active{
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+
+/* =========================================
+   ODCINKI PRACY
+   ========================================= */
+
+.blocks{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+  align-items:center;
+}
+
+.block{
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  position:relative;
+  transition:
+    transform .22s ease,
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  padding:0;
+}
+
+.block:hover{
+  transform:translateY(-2px);
+}
+
+.block:active{
+  transform:scale(.9);
+}
+
+.block span{
+  position:relative;
+  z-index:3;
+  font-size:10px;
+  color:var(--muted);
+  pointer-events:none;
+}
+
+.block.done{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+
+.block.done span{
+  color:white;
+}
+
+@keyframes pop{
+  0%{transform:scale(.8)}
+  60%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+
+.block.done{
+  animation:pop .25s ease;
+}
+
+
+/* =========================================
+   FLORAL — LIŚCIE
+   ========================================= */
+
+body.floral{
+  --bg:#e9eee7;
+  --surface:#f8faf6;
+  --surface2:#edf2eb;
+  --text:#173426;
+  --muted:#68776c;
+  --accent:#2d6248;
+  --accent2:#769b82;
+  --line:#d5dfd4;
+  --shadow:0 18px 55px rgba(29,68,45,.13);
+}
+
+/* Delikatne kropeczki w tle */
+body.floral::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:
+    radial-gradient(circle,rgba(45,98,72,.16) 1px,transparent 1.5px);
+  background-size:32px 32px;
+}
+
+/* Liść */
+body.floral .block{
+  border:0;
+  background:transparent;
+  width:44px;
+  height:44px;
+  overflow:visible;
+}
+
+body.floral .block::before{
+  content:"";
+  position:absolute;
+  width:27px;
+  height:18px;
+  border:1.5px solid var(--accent2);
+  border-radius:100% 0 100% 0;
+  transform:rotate(-38deg);
+  transition:.25s ease;
+  background:var(--surface);
+}
+
+body.floral .block::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:1px;
+  background:var(--accent2);
+  transform:rotate(-38deg);
+  opacity:.8;
+}
+
+body.floral .block.done::before{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+
+body.floral .block.done::after{
+  background:#fff;
+  opacity:.8;
+}
+
+
+/* =========================================
+   OCEAN — FALE
+   ========================================= */
+
+body.ocean{
+  --bg:#eaf3f5;
+  --surface:#fbfeff;
+  --surface2:#eef6f7;
+  --text:#173038;
+  --muted:#688087;
+  --accent:#236b78;
+  --accent2:#6ba4ae;
+  --line:#d5e4e7;
+  --shadow:0 18px 50px rgba(25,75,84,.10);
+}
+
+/* Delikatne kreski w tle */
+body.ocean::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.25;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 38px,
+      rgba(35,107,120,.12) 39px,
+      transparent 40px
+    );
+}
+
+/* Fala */
+body.ocean .block{
+  border:0;
+  background:transparent;
+  width:48px;
+  height:42px;
+}
+
+body.ocean .block::before{
+  content:"";
+  position:absolute;
+  width:34px;
+  height:17px;
+  border-top:2px solid var(--accent2);
+  border-radius:50%;
+  transform:translateY(3px);
+  transition:.25s ease;
+}
+
+body.ocean .block::after{
+  content:"";
+  position:absolute;
+  width:26px;
+  height:11px;
+  border-top:1.5px solid var(--accent2);
+  border-radius:50%;
+  transform:translate(4px,10px);
+  transition:.25s ease;
+}
+
+body.ocean .block.done::before,
+body.ocean .block.done::after{
+  border-color:var(--accent);
+}
+
+body.ocean .block.done::before{
+  transform:translateY(0) scale(1.1);
+}
+
+body.ocean .block.done::after{
+  transform:translate(4px,8px) scale(1.1);
+}
+
+
+/* =========================================
+   PASTEL — KWIATKI
+   ========================================= */
+
+body.pastel{
+  --bg:#f8eef3;
+  --surface:#fffafd;
+  --surface2:#f9f0f5;
+  --text:#342632;
+  --muted:#88727f;
+  --accent:#a85f82;
+  --accent2:#c58fa9;
+  --line:#ead9e2;
+  --shadow:0 18px 50px rgba(100,55,78,.10);
+}
+
+body.pastel::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    radial-gradient(circle,rgba(168,95,130,.18) 1px,transparent 1.5px);
+  background-size:36px 36px;
+}
+
+/* Kwiat */
+body.pastel .block{
+  border:0;
+  background:transparent;
+  width:45px;
+  height:45px;
+}
+
+body.pastel .block::before{
+  content:"✿";
+  position:absolute;
+  font-size:31px;
+  line-height:1;
+  color:var(--accent2);
+  transition:.25s ease;
+}
+
+body.pastel .block.done::before{
+  color:var(--accent);
+  transform:scale(1.12) rotate(8deg);
+}
+
+
+/* =========================================
+   CZARNO-BIAŁY — TREFL
+   ========================================= */
+
+body.mono{
+  --bg:#f1f1f1;
+  --surface:#fff;
+  --surface2:#f5f5f5;
+  --text:#111;
+  --muted:#666;
+  --accent:#111;
+  --accent2:#777;
+  --line:#ddd;
+  --shadow:0 18px 45px rgba(0,0,0,.08);
+}
+
+body.mono::before{
+  content:"";
+  position:fixed;
+  inset:18px;
+  pointer-events:none;
+  border:1px solid #111;
+  opacity:.06;
+}
+
+body.mono .block{
+  border:0;
+  background:transparent;
+  width:44px;
+  height:44px;
+}
+
+body.mono .block::before{
+  content:"♣";
+  position:absolute;
+  font-size:31px;
+  color:#999;
+  transition:.25s ease;
+}
+
+body.mono .block.done::before{
+  color:#111;
+  transform:scale(1.1);
+}
+
+
+/* =========================================
+   KLASYCZNY
+   ========================================= */
+
+body:not(.floral):not(.ocean):not(.pastel):not(.mono) .block{
+  border-radius:11px;
+  background:var(--surface2);
+}
+
+body:not(.floral):not(.ocean):not(.pastel):not(.mono) .block.done{
+  background:var(--accent);
+}
+
+
+/* =========================================
+   RESZTA INTERFEJSU
+   ========================================= */
+
+.section{
+  margin-top:18px;
+}
+
+.section h2{
+  font-size:17px;
+  margin:0 0 12px;
+}
+
+.meeting-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.chips{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.chip{
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface2);
+}
+
+.chip.active{
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+
+.meeting-list,
+.history{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  font-size:13px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.tabs button{
+  border:0;
+  background:transparent;
+  padding:9px 12px;
+  border-radius:10px;
+  color:var(--muted);
+}
+
+.tabs button.active{
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.stat{
+  padding:13px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+
+.stat b{
+  display:block;
+  font-size:21px;
+}
+
+.stat small{
+  color:var(--muted);
+}
+
+.empty{
+  color:var(--muted);
+  font-size:13px;
+  padding:12px 0;
+}
+
+.danger{
+  color:#a33;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media(max-width:820px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .themebar{
+    justify-content:flex-start;
+  }
+
+  .card{
+    padding:18px;
+  }
+}
+
+@media(max-width:520px){
+  .app{
+    padding:12px;
+  }
+
+  .formgrid,
+  .meeting-controls{
+    grid-template-columns:1fr;
+  }
+
+  .summary{
+    grid-template-columns:1fr 1fr 1fr;
+  }
+
+  .timer{
+    font-size:58px;
+  }
+
+  .card{
+    border-radius:18px;
+  }
+}
+</style>
+</head>
+
+
+<body class="floral">
+
+<div class="app">
+
+<header class="top">
+
+  <div class="brand">
+    <div class="logo">◒</div>
+    <div>
+      <h1>Workday</h1>
+      <div class="sub">Twój spokojny timer pracy</div>
+    </div>
+  </div>
+
+  <div class="themebar">
+    <button data-theme="floral" class="active">Florystyczny</button>
+    <button data-theme="mono">Czarno-biały</button>
+    <button data-theme="pastel">Pastelowy</button>
+    <button data-theme="ocean">Ocean</button>
+    <button data-theme="classic">Klasyczny</button>
+  </div>
+
+</header>
+
+
+<main class="grid">
+
+<section class="card hero">
+
+  <div class="eyebrow">Dzisiejsza praca</div>
+
+  <div id="timer" class="timer">00:00:00</div>
+
+  <div id="remaining" class="remaining">
+    Ustaw godzinę rozpoczęcia i czas pracy.
+  </div>
+
+  <div class="progress">
+    <i id="progress"></i>
+  </div>
+
+
+  <div class="formgrid">
+
+    <div>
+      <label for="start">Przyszłam do pracy</label>
+      <input id="start" type="time">
+    </div>
+
+    <div>
+      <label for="duration">Ile chcę pracować</label>
+      <input
+        id="duration"
+        type="number"
+        min="0.25"
+        step="0.25"
+        value="8"
+      >
+    </div>
+
+  </div>
+
+
+  <div class="actions">
+
+    <button class="btn" id="saveWork">
+      Zapisz dzień
+    </button>
+
+    <button class="btn secondary" id="now">
+      Ustaw aktualną godzinę
+    </button>
+
+    <button class="btn secondary" id="reset">
+      Reset
+    </button>
+
+  </div>
+
+
+  <div class="section">
+
+    <h2>Odmierzanie pracy</h2>
+
+    <div class="segment">
+      <button data-step="30" class="active">
+        30 min
+      </button>
+
+      <button data-step="60">
+        60 min
+      </button>
+    </div>
+
+    <div id="workBlocks" class="blocks"></div>
+
+  </div>
+
+</section>
+
+
+<section>
+
+<div class="card">
+
+  <div class="eyebrow">Spotkania</div>
+
+  <h2 style="margin:6px 0 14px">
+    Niezależny timer spotkania
+  </h2>
+
+  <div class="meeting-controls">
+
+    <div>
+      <label>Od</label>
+      <input id="meetingStart" type="time">
+    </div>
+
+    <div>
+      <label>Do</label>
+      <input id="meetingEnd" type="time">
+    </div>
+
+  </div>
+
+
+  <div class="chips" id="meetingSteps">
+
+    <button class="chip" data-min="5">5 min</button>
+    <button class="chip" data-min="10">10 min</button>
+    <button class="chip" data-min="15">15 min</button>
+    <button class="chip active" data-min="30">30 min</button>
+    <button class="chip" data-min="60">60 min</button>
+
+  </div>
+
+
+  <div class="actions">
+    <button class="btn" id="addMeeting">
+      Dodaj spotkanie
+    </button>
+  </div>
+
+  <div id="meetingList" class="meeting-list"></div>
+
+</div>
+
+
+<div class="card section">
+
+  <div class="eyebrow">Historia</div>
+
+  <div class="tabs">
+    <button id="weekTab" class="active">
+      Tydzień
+    </button>
+
+    <button id="monthTab">
+      Miesiąc
+    </button>
+  </div>
+
+  <div id="summary" class="summary"></div>
+
+  <div id="history" class="history"></div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<script>
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const KEY = "workday-v2";
+
+let data = JSON.parse(
+  localStorage.getItem(KEY) ||
+  '{"days":{},"theme":"floral","meetings":[]}'
+);
+
+document.body.className =
+  data.theme === "classic" ? "" : (data.theme || "floral");
+
+$$("[data-theme]").forEach(b => {
+  b.classList.toggle(
+    "active",
+    b.dataset.theme === (data.theme || "floral")
+  );
+});
+
+
+let workStep = 30;
+let summaryMode = "week";
+
+
+function pad(n){
+  return String(n).padStart(2,"0");
+}
+
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+
+
+function timeToMin(t){
+  if(!t) return null;
+
+  const [h,m] = t.split(":").map(Number);
+
+  return h * 60 + m;
+}
+
+
+function minToTime(x){
+  x = (x + 1440) % 1440;
+
+  return (
+    pad(Math.floor(x / 60)) +
+    ":" +
+    pad(x % 60)
+  );
+}
+
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+
+function currentDateLabel(d){
+  return new Date(
+    d + "T12:00"
+  ).toLocaleDateString(
+    "pl-PL",
+    {
+      weekday:"short",
+      day:"numeric",
+      month:"short"
+    }
+  );
+}
+
+
+/* =========================================
+   TIMER
+   ========================================= */
+
+function renderTimer(){
+
+  const day = data.days[today()];
+
+  if(!day){
+
+    $("#timer").textContent = "00:00:00";
+
+    $("#remaining").textContent =
+      "Ustaw godzinę rozpoczęcia i czas pracy.";
+
+    $("#progress").style.width = "0%";
+
+    return;
+  }
+
+
+  const start = timeToMin(day.start);
+
+  const total =
+    Math.round(Number(day.duration) * 60);
+
+
+  const now = new Date();
+
+  const cur =
+    now.getHours() * 60 +
+    now.getMinutes() +
+    now.getSeconds() / 60;
+
+
+  const elapsed =
+    Math.max(0,cur - start);
+
+  const left =
+    Math.max(0,total - elapsed);
+
+
+  const h =
+    Math.floor(elapsed / 60);
+
+  const m =
+    Math.floor(elapsed % 60);
+
+  const s =
+    Math.floor((elapsed * 60) % 60);
+
+
+  $("#timer").textContent =
+    `${pad(h)}:${pad(m)}:${pad(s)}`;
+
+
+  $("#remaining").textContent =
+    left > 0
+      ? `Pozostało ${Math.floor(left/60)} h ${Math.round(left%60)} min`
+      : "Planowany czas pracy zakończony";
+
+
+  $("#progress").style.width =
+    Math.min(100, elapsed / total * 100) + "%";
+}
+
+
+/* =========================================
+   ODCINKI PRACY
+   Każdy tryb ma osobną listę:
+   blocks30 oraz blocks60.
+   ========================================= */
+
+function renderBlocks(){
+
+  const day = data.days[today()];
+  const box = $("#workBlocks");
+
+  box.innerHTML = "";
+
+
+  if(!day){
+
+    box.innerHTML =
+      '<div class="empty">Zapisz dzisiejszy dzień, aby pojawiły się odcinki czasu.</div>';
+
+    return;
+  }
+
+
+  const total =
+    Number(day.duration) * 60;
+
+  const start =
+    timeToMin(day.start);
+
+
+  const key =
+    workStep === 30
+      ? "blocks30"
+      : "blocks60";
+
+
+  const checked =
+    day[key] || [];
+
+
+  const count =
+    Math.ceil(total / workStep);
+
+
+  for(let i = 0; i < count; i++){
+
+    const blockStart =
+      start + i * workStep;
+
+    const blockEnd =
+      start + Math.min(
+        (i + 1) * workStep,
+        total
+      );
+
+
+    const id =
+      minToTime(blockStart);
+
+
+    const b =
+      document.createElement("button");
+
+
+    b.className =
+      "block" +
+      (checked.includes(id) ? " done" : "");
+
+
+    b.title =
+      `Kliknij: ${minToTime(blockStart)}–${minToTime(blockEnd)}`;
+
+
+    b.innerHTML =
+      `<span>${i + 1}</span>`;
+
+
+    b.onclick = () => {
+
+      day[key] = day[key] || [];
+
+
+      const index =
+        day[key].indexOf(id);
+
+
+      if(index >= 0){
+
+        day[key].splice(index,1);
+
+      }else{
+
+        day[key].push(id);
+
+      }
+
+
+      save();
+
+      renderBlocks();
+    };
+
+
+    box.appendChild(b);
+  }
+}
+
+
+/* =========================================
+   SPOTKANIA
+   ========================================= */
+
+function renderMeetings(){
+
+  const list = $("#meetingList");
+  const day = today();
+
+  list.innerHTML = "";
+
+
+  const arr =
+    (data.meetings || [])
+      .filter(x => x.date === day);
+
+
+  if(!arr.length){
+
+    list.innerHTML =
+      '<div class="empty">Brak spotkań zapisanych na dziś.</div>';
+
+    return;
+  }
+
+
+  arr.forEach((x,i) => {
+
+    const el =
+      document.createElement("div");
+
+    el.className = "item";
+
+
+    el.innerHTML = `
+      <span>
+        <b>${x.start}–${x.end}</b>
+        <br>
+        ${x.minutes} min
+      </span>
+
+      <button
+        class="btn secondary"
+        data-del="${i}"
+      >
+        Usuń
+      </button>
+    `;
+
+
+    el.querySelector("[data-del]").onclick = () => {
+
+      const all =
+        data.meetings.filter(
+          x => x.date === day
+        );
+
+
+      const target =
+        all[i];
+
+
+      data.meetings =
+        data.meetings.filter(
+          x => x !== target
+        );
+
+
+      save();
+
+      renderMeetings();
+    };
+
+
+    list.appendChild(el);
+  });
+}
+
+
+/* =========================================
+   HISTORIA
+   ========================================= */
+
+function renderHistory(){
+
+  const dates =
+    Object.keys(data.days)
+      .sort()
+      .reverse();
+
+
+  const now =
+    new Date();
+
+
+  const month =
+    now.getMonth();
+
+
+  const year =
+    now.getFullYear();
+
+
+  const monday =
+    new Date(now);
+
+
+  monday.setDate(
+    now.getDate() -
+    ((now.getDay() + 6) % 7)
+  );
+
+
+  const mondayDate =
+    monday.toISOString()
+      .slice(0,10);
+
+
+  const filtered =
+    dates.filter(d => {
+
+      const x =
+        new Date(d + "T12:00");
+
+
+      if(summaryMode === "month"){
+
+        return (
+          x.getMonth() === month &&
+          x.getFullYear() === year
+        );
+
+      }
+
+
+      return d >= mondayDate;
+    });
+
+
+  const total =
+    filtered.reduce(
+      (sum,d) =>
+        sum +
+        Number(data.days[d].duration || 0),
+      0
+    );
+
+
+  $("#summary").innerHTML = `
+
+    <div class="stat">
+      <b>${total.toFixed(2)} h</b>
+      <small>zaplanowane</small>
+    </div>
+
+    <div class="stat">
+      <b>${filtered.length}</b>
+      <small>dni</small>
+    </div>
+
+    <div class="stat">
+      <b>
+        ${
+          filtered.length
+            ? (total / filtered.length).toFixed(1)
+            : "0"
+        } h
+      </b>
+      <small>średnio / dzień</small>
+    </div>
+  `;
+
+
+  $("#history").innerHTML =
+    filtered.length
+
+      ? filtered.map(d => `
+
+          <div class="item">
+
+            <span>
+              <b>${currentDateLabel(d)}</b>
+              <br>
+              ${data.days[d].start}
+              ·
+              ${data.days[d].duration} h
+            </span>
+
+            <span>
+              ${Math.round(
+                data.days[d].duration * 60
+              )} min
+            </span>
+
+          </div>
+
+        `).join("")
+
+      : '<div class="empty">Brak zapisanych dni.</div>';
+}
+
+
+/* =========================================
+   RENDER
+   ========================================= */
+
+function render(){
+
+  renderTimer();
+  renderBlocks();
+  renderMeetings();
+  renderHistory();
+}
+
+
+/* =========================================
+   ZAPIS DNIA
+   ========================================= */
+
+$("#saveWork").onclick = () => {
+
+  const start =
+    $("#start").value;
+
+
+  const dur =
+    Number($("#duration").value);
+
+
+  if(!start || !dur){
+
+    alert(
+      "Uzupełnij godzinę rozpoczęcia i czas pracy."
+    );
+
+    return;
+  }
+
+
+  const existing =
+    data.days[today()] || {};
+
+
+  data.days[today()] = {
+
+    start,
+
+    duration:dur,
+
+    blocks30:
+      existing.blocks30 || [],
+
+    blocks60:
+      existing.blocks60 || []
+  };
+
+
+  save();
+
+  render();
+};
+
+
+/* =========================================
+   AKTUALNA GODZINA
+   ========================================= */
+
+$("#now").onclick = () => {
+
+  const n =
+    new Date();
+
+
+  $("#start").value =
+    pad(n.getHours()) +
+    ":" +
+    pad(n.getMinutes());
+};
+
+
+/* =========================================
+   RESET
+   ========================================= */
+
+$("#reset").onclick = () => {
+
+  delete data.days[today()];
+
+  save();
+
+  $("#start").value = "";
+
+  render();
+};
+
+
+/* =========================================
+   30 / 60 MIN
+   ========================================= */
+
+$$("[data-step]").forEach(b => {
+
+  b.onclick = () => {
+
+    $$("[data-step]")
+      .forEach(x =>
+        x.classList.remove("active")
+      );
+
+
+    b.classList.add("active");
+
+
+    workStep =
+      Number(b.dataset.step);
+
+
+    renderBlocks();
+  };
+
+});
+
+
+/* =========================================
+   MOTYWY
+   ========================================= */
+
+$$("[data-theme]").forEach(b => {
+
+  b.onclick = () => {
+
+    const theme =
+      b.dataset.theme;
+
+
+    document.body.className =
+      theme === "classic"
+        ? ""
+        : theme;
+
+
+    data.theme =
+      theme;
+
+
+    save();
+
+
+    $$("[data-theme]").forEach(x =>
+      x.classList.toggle(
+        "active",
+        x === b
+      )
+    );
+
+
+    renderBlocks();
+  };
+
+});
+
+
+/* =========================================
+   CZASY SPOTKAŃ
+   ========================================= */
+
+$$("[data-min]").forEach(b => {
+
+  b.onclick = () => {
+
+    $$("[data-min]")
+      .forEach(x =>
+        x.classList.remove("active")
+      );
+
+
+    b.classList.add("active");
+  };
+
+});
+
+
+/* =========================================
+   DODAWANIE SPOTKANIA
+   ========================================= */
+
+$("#addMeeting").onclick = () => {
+
+  const s =
+    $("#meetingStart").value;
+
+  const e =
+    $("#meetingEnd").value;
+
+
+  if(!s || !e){
+
+    alert(
+      "Podaj początek i koniec spotkania."
+    );
+
+    return;
+  }
+
+
+  let mins =
+    timeToMin(e) -
+    timeToMin(s);
+
+
+  if(mins <= 0){
+    mins += 1440;
+  }
+
+
+  const step =
+    Number(
+      $(".chip.active").dataset.min
+    );
+
+
+  data.meetings.push({
+
+    date:today(),
+
+    start:s,
+
+    end:e,
+
+    minutes:mins,
+
+    step
+  });
+
+
+  save();
+
+  renderMeetings();
+};
+
+
+/* =========================================
+   HISTORIA — TYDZIEŃ
+   ========================================= */
+
+$("#weekTab").onclick = () => {
+
+  summaryMode = "week";
+
+  $("#weekTab")
+    .classList.add("active");
+
+  $("#monthTab")
+    .classList.remove("active");
+
+  renderHistory();
+};
+
+
+/* =========================================
+   HISTORIA — MIESIĄC
+   ========================================= */
+
+$("#monthTab").onclick = () => {
+
+  summaryMode = "month";
+
+  $("#monthTab")
+    .classList.add("active");
+
+  $("#weekTab")
+    .classList.remove("active");
+
+  renderHistory();
+};
+
+
+/* =========================================
+   WCZYTANIE DZISIEJSZYCH DANYCH
+   ========================================= */
+
+const saved =
+  data.days[today()];
+
+
+if(saved){
+
+  $("#start").value =
+    saved.start;
+
+  $("#duration").value =
+    saved.duration;
+}
+
+
+render();
+
+
+setInterval(() => {
+
+  renderTimer();
+
+},1000);
+
+</script>
+
+</body>
+</html>
