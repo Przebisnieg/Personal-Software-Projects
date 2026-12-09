@@ -17,6 +17,8 @@ Most applications were originally developed for personal use or specific practic
 | [QR Code Detector](qr-code-detector/) | Experimental QR code detector developed in 2026 for Polish railway signage, using a custom-trained YOLO11 model and browser-based inference. | Python, YOLO11, ONNX, JavaScript | [Live Demo](https://qr-detection-web-app.netlify.app/) | 
 | [Workday Time Tracker](workday-time-tracker/) | Personal workday timer with progress tracking, meeting management, work history, and customizable themes. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html) | 
 | [Python Projects](python-mini-projects/) | Collection of small Python programs exploring algorithms, text processing, and file handling. | Python | [Source Code](python-projects/) |
+| [Roblox Asset Uploader](roblox-asset-uploader/) | Python desktop application for bulk uploading PNG assets to Roblox, with resumable operations and export of asset identifiers. | Python, Tkinter, Roblox Open Cloud API | [Source Code](roblox-asset-uploader/) |
+
 
 
 
@@ -109,4 +111,25 @@ The collection currently includes:
 **Technologies:** Python
 
 **[Source Code](python-mini-projects/)**
+
+
+### 5. Roblox Asset Uploader (2026)
+
+A Python desktop application designed to automate bulk image uploading to Roblox through the Open Cloud API.
+
+The application includes a graphical interface, resumable upload operations, SHA-256-based duplicate detection, and automated export of asset identifiers.
+
+**Key features:**
+- Bulk PNG uploads and recursive folder scanning
+- Roblox Open Cloud API integration
+- Resumable uploads with saved operation states
+- SHA-256-based duplicate upload prevention
+- API error and rate-limit handling
+- JSON, CSV, and Lua asset identifier exports
+- Tkinter graphical interface
+
+**Technologies:** Python, Tkinter, Requests, Roblox Open Cloud API
+
+**[Source Code](roblox-asset-uploader/)**
+
 
