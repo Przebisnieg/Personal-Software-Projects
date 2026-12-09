@@ -17,7 +17,9 @@ Most applications were originally developed for personal use or specific practic
 | [QR Code Detector](qr-code-detector/) | Experimental QR code detector developed in 2026 for Polish railway signage, using a custom-trained YOLO11 model and browser-based inference. | Python, YOLO11, ONNX, JavaScript | [Live Demo](https://qr-detection-web-app.netlify.app/) | 
 | [Workday Time Tracker](workday-time-tracker/) | Personal workday timer with progress tracking, meeting management, work history, and customizable themes. | HTML, CSS, JavaScript | [Live Demo](https://przebisnieg.github.io/Personal-Software-Projects/workday-time-tracker/index.html) | 
 | [Python Projects](python-mini-projects/) | Collection of small Python programs exploring algorithms, text processing, and file handling. | Python | [Source Code](python-projects/) |
-| [Roblox Asset Uploader](roblox-asset-uploader/) | Python desktop application for bulk uploading PNG assets to Roblox, with resumable operations and export of asset identifiers. | Python, Tkinter, Roblox Open Cloud API | [Source Code](roblox-asset-uploader/) |
+| [Roblox Asset Uploader](roblox-asset-uploader/) | Python desktop application for bulk uploading PNG assets to Roblox, with resumable operations and export of asset identifiers. | Python, Tkinter, Roblox Open Cloud API | [Source Code](roblox-asset-uploader/) | 
+| [Image Asset Extractor](image-asset-extractor/) | Python desktop tool for automatically detecting, cropping, and exporting individual graphics from composite images. | Python, OpenCV, NumPy, Pillow, Tkinter | [Source Code](image-asset-extractor/) |
+
 
 
 
@@ -132,4 +134,25 @@ The application includes a graphical interface, resumable upload operations, SHA
 
 **[Source Code](roblox-asset-uploader/)**
 
+
+
+### 6. Image Asset Extractor (2026)
+
+A Python desktop application designed to automatically extract individual graphical elements from composite images, sprite sheets, and illustration collections.
+
+The application uses OpenCV-based image processing to detect separate objects, remove simple backgrounds, and export individual graphics as transparent PNG files.
+
+**Key features:**
+- Automatic object detection using connected-component analysis
+- Transparent and light-background processing
+- Adjustable detection thresholds and object grouping
+- Interactive bounding box visualization
+- Manual correction of detected regions
+- Individual transparent PNG exports
+- Tkinter desktop interface
+- Support for multiple image formats
+
+**Technologies:** Python, OpenCV, NumPy, Pillow, Tkinter
+
+**[Source Code](image-asset-extractor/)**
 
